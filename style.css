@@ -36,3 +36,6 @@ dl{display:grid;grid-template-columns:auto 1fr;gap:9px 22px;margin:0;font-size:1
 #mute{position:fixed;right:24px;bottom:22px;z-index:6;display:flex;align-items:center;gap:9px;color:var(--ink);text-shadow:0 1px 4px #000c}#mute svg{width:26px;height:26px;fill:currentColor;filter:drop-shadow(0 1px 2px #000a)}#mute .w,#mute .x{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}#mute .x,#mute[aria-pressed=true] .w{display:none}#mute[aria-pressed=true] .x{display:block}#mute:hover{color:#fff}
 .loading #mute,.play #mute{display:none}.dead #mute,.paused #mute{display:flex}.touch.play #mute{display:flex;right:auto;left:15px;top:66px;bottom:auto;width:44px;justify-content:center}.paused #eq,.paused #toast{display:none}.touch.play #mute span{display:none}
 @media(max-width:700px){.menu #mute{top:18px;bottom:auto;right:14px}.menu #mute span{display:none}}
+
+#intro{display:none;justify-items:center;gap:26px;text-align:center}#intro p{max-width:30em;padding:0 24px;font-size:19px;color:var(--ink)}#intro .sm{font-size:15px;color:var(--dim)}
+.intro #intro{display:grid}.intro .ln,.intro #lt,.intro #mute{display:none}body.intro #load{opacity:1;pointer-events:auto}
