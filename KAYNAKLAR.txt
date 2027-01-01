@@ -1,0 +1,9 @@
+Demir Yemin - kullanılan dış kaynaklar
+
+three.js (MIT): threejs.org
+Dokular, gökyüzü, kılıç, kalkan, balta, fıçı, ağaç dokuları (CC0): polyhaven.com
+Chainmail004 zincir dokusu (CC0): ambientcg.com
+Sesler (CC0, StarNinjas ve diğerleri): opengameart.org
+At modeli (CC0, Lyndon Daniels ve ChadM): opengameart.org/content/rigged-horse
+İnsan hareketi kayıtları: Carnegie Mellon University Motion Capture Database, mocap.cs.cmu.edu. BVH dönüşümü: Bruce Hahne.
+Yazı tipleri (OFL): Cinzel, Alegreya Sans, Google Fonts

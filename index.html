@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>Demir Yemin</title>
+<meta name="description" content="Tarayıcıda ücretsiz oynanan gerçekçi 3D şövalye savaşı oyunu. Kılıcını farenle savur, ata bin, 200 kişiye kadar ordularla dört bayrağı ele geçir.">
+<meta property="og:title" content="Demir Yemin: 3D şövalye savaşı oyunu"><meta property="og:description" content="Tarayıcıda ücretsiz oynanan gerçekçi 3D şövalye savaşı oyunu. Kılıcını farenle savur, ata bin, 200 kişiye kadar ordularla dört bayrağı ele geçir."><meta property="og:type" content="website"><meta property="og:locale" content="tr_TR">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Demir Yemin", "description": "Tarayıcıda ücretsiz oynanan gerçekçi 3D şövalye savaşı oyunu. Kılıcını farenle savur, ata bin, 200 kişiye kadar ordularla dört bayrağı ele geçir.", "inLanguage": "tr", "genre": ["Aksiyon", "Savaş"], "gamePlatform": "Web tarayıcısı", "applicationCategory": "Game", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "TRY"}}</script>
+<meta name="claude:search" content="A realistic first-person 3D medieval battle game in Turkish: fight beside an army of up to 200 armoured knights, swing a sword that follows the mouse, block by direction, shoot a bow, ride a horse and capture four flags between two castles. Photo-scanned armour, stone and ground under a real cloudy sky, with a sparse cinematic interface. Knight war game, şövalye savaş oyunu, sword fighting, bayrak ele geçirme.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@400;500;700&family=Cinzel:wght@500;600&display=swap">
+<link rel="stylesheet" href="style.css"></head>
+<body class="loading">
+<div id="view"></div><div id="bars"></div>
+<div id="load"><h1>Demir Yemin</h1><div class="ln"><i id="lp"></i></div><p id="lt">Savaş alanı kuruluyor</p></div>
+
+<main id="menu">
+  <h1>Demir Yemin</h1>
+  <nav id="nav"><button id="go">Savaşa gir</button><button data-p="gear">Donanım</button><button data-p="war">Savaş düzeni</button><button data-p="opt">Ayarlar</button><button data-p="keys">Kontroller</button></nav>
+  <section id="p-gear" class="pg"><button class="back">Geri</button><h2>Donanım</h2><p class="gem"></p><div class="tabs" id="mTeam"><button value="0">Mavi ordu</button><button value="1">Kırmızı ordu</button></div><div class="weap" id="mW"></div><h3>Teçhizat</h3><div class="weap" id="mP"></div><p id="mN" role="status"></p></section>
+  <section id="p-war" class="pg"><button class="back">Geri</button><h2>Savaş düzeni</h2><h3>Mod</h3><div class="tabs" id="mMode"><button value="dom">Bayrak kapma</button><button value="tdm">Ölüm maçı</button></div><h3>Zorluk</h3><div class="tabs" id="mDiff"><button value="kolay">Kolay</button><button value="normal">Normal</button><button value="zor">Zor</button></div><label class="sl"><span>Asker sayısı</span><output id="mSizeV"></output><input id="mSize" type="range" min="20" max="200" step="20"></label></section>
+  <section id="p-opt" class="pg"><button class="back">Geri</button><h2>Ayarlar</h2><div class="optbox"></div></section>
+  <section id="p-keys" class="pg"><button class="back">Geri</button><h2>Kontroller</h2><dl>
+    <dt>Sol tuş + fare</dt><dd>Kılıcı elinle savur. Tek tık hızlı savurur</dd><dt>Sağ tuş + fare</dt><dd>Savun, kılıcı darbenin yönüne kaydır</dd><dt>Tekerlek yukarı, V</dt><dd>Dürt</dd><dt>Tekerlek aşağı, Q</dt><dd>Tepeden vur</dd><dt>W A S D</dt><dd>Yürü</dd><dt>Shift, Boşluk, Z</dt><dd>Koş, zıpla, eğil</dd><dt>1, 2</dt><dd>Silah, yay (basılı tut ger, bırak at)</dd><dt>3</dt><dd>Basılı tut, yaranı sar</dd><dt>F, G, R</dt><dd>Tekme, balta fırlat, savaş narası</dd><dt>E</dt><dd>Ata bin, in</dd><dt>Tab</dt><dd>Basılı tut, harita</dd><dt>M</dt><dd>Sesi kapat, aç</dd><dt>P, Esc</dt><dd>Duraklat</dd></dl></section>
+  <p id="sum"></p>
+</main>
+
+<button id="mute" aria-pressed="false" title="Sesi aç veya kapat (M)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 4.5v-15L7 9z"/><path class="w" d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12"/><path class="x" d="M16 9l6 6M22 9l-6 6"/></svg><span>Ses açık</span></button>
+
+<div id="hud">
+  <div id="top"><div id="sc"><b id="s0">0</b><div id="flags"></div><b id="s1">0</b></div><canvas id="cmp" width="1000" height="56"></canvas></div>
+  <div id="marks"></div><canvas id="map" width="640" height="640"></canvas><div id="feed"></div><div id="toast" role="status"></div><div id="hint"></div>
+  <div id="hit"></div><div id="hd"></div><div id="dot"></div><div id="prompt"></div><div id="pw"><i id="pb"></i></div>
+  <div id="vit"><em id="bleed"></em><div class="bar"><i id="hp"></i></div><div class="bar s"><i id="st"></i></div></div>
+  <div id="eq"><b id="wN"></b><p><span id="wA"></span><span>Sargı <b id="iB"></b></span><span>Balta <b id="iX"></b></span></p></div>
+  <div id="touch"><div id="pad"></div><div id="joy"><i></i></div><button id="tA">Vur</button><button id="tB">Savun</button><button id="tK">Tekme</button><button id="tJ">Zıpla</button><button id="tW">Silah</button><button id="tH">Sargı</button><button id="tE">At</button><button id="tP">Dur</button></div>
+</div>
+
+<section id="dead" class="sheet"><h2 id="dK"></h2><div class="cols"><div><h3>Dönüş noktası</h3><div class="tabs" id="spawns"></div></div><div><h3>Silah</h3><div class="tabs" id="dW"></div></div></div><button id="rs" class="act" disabled></button></section>
+<section id="pause" class="sheet"><h2>Duraklatıldı</h2><div class="optbox"></div><button id="res" class="act">Savaşa dön</button><button id="quit" class="lite">Savaşı bırak</button></section>
+<section id="over" class="sheet"><h2 id="oT"></h2><p id="oS"></p><p id="oG"></p><div class="st"><div><b id="oK"></b>leş</div><div><b id="oH"></b>kafa vuruşu</div><div><b id="oC"></b>bayrak</div><div><b id="oD"></b>ölüm</div></div><button id="again" class="act">Yeniden savaş</button><button id="home" class="lite">Ana menü</button></section>
+
+<script src="lib/three.bundle.js"></script><script src="src/assets.js"></script><script src="src/world.js"></script><script src="src/models.js"></script><script src="src/audio.js"></script><script src="src/motion.js"></script><script src="src/soldiers.js"></script><script src="src/player.js"></script><script src="src/post.js"></script><script src="src/main.js"></script>
+</body></html>
